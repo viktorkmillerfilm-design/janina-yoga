@@ -1,8 +1,10 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Lora, Nunito } from "next/font/google";
+import { LanguageProvider, useI18n } from "@/components/language";
 import { SiteHeader } from "@/components/site-header";
-import { NAME } from "@/lib/content";
 
 const serif = Lora({
   subsets: ["latin"],
@@ -15,7 +17,8 @@ const sans = Nunito({
   display: "swap",
 });
 
-export function PastelPage({ children }: { children: ReactNode }) {
+function PastelFrame({ children }: { children: ReactNode }) {
+  const t = useI18n();
   return (
     <div
       className={`${sans.className} min-h-screen overflow-x-clip text-[var(--ink)]`}
@@ -29,25 +32,33 @@ export function PastelPage({ children }: { children: ReactNode }) {
         href="#inhalt"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2"
       >
-        Zum Inhalt
+        {t.nav.skip}
       </a>
       <SiteHeader serifClass={serif.className} />
       <main id="inhalt">{children}</main>
       <footer className="mx-auto flex w-[min(100%-1.5rem,76rem)] flex-col gap-4 px-2 py-12 text-sm text-[var(--muted)] md:flex-row md:items-center md:justify-between">
-        <p>{NAME} · Yoga, SesselYoga, Shake the Dust</p>
+        <p>{t.footer.line}</p>
         <p className="flex flex-wrap gap-x-5 gap-y-2">
           <Link href="/impressum" className="text-[var(--clay-deep)] underline underline-offset-4">
-            Impressum
+            {t.footer.imprint}
           </Link>
           <Link href="/datenschutz" className="text-[var(--clay-deep)] underline underline-offset-4">
-            Datenschutz
+            {t.footer.privacy}
           </Link>
           <Link href="/entwuerfe" className="underline underline-offset-4">
-            Entwürfe
+            {t.footer.drafts}
           </Link>
         </p>
       </footer>
     </div>
+  );
+}
+
+export function PastelPage({ children }: { children: ReactNode }) {
+  return (
+    <LanguageProvider>
+      <PastelFrame>{children}</PastelFrame>
+    </LanguageProvider>
   );
 }
 

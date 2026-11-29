@@ -55,8 +55,11 @@ export function HeroMandala() {
   }, []);
 
   return (
-    <div ref={ref} className="will-change-transform">
-      <div className="drift">
+    <div ref={ref} className="hero-mandala relative will-change-transform">
+      <div className="hero-mandala-line pointer-events-none absolute inset-0 items-center justify-center text-[var(--mandala)]">
+        <Mandala className="mandala-draw h-24 w-24" />
+      </div>
+      <div className="drift hero-mandala-settled">
         <div className="rounded-full bg-[var(--surface)] p-4 shadow-[0_10px_30px_rgba(196,123,107,0.12)]">
           <Mandala variant="fill" className="h-24 w-24 text-[var(--mandala)]" />
         </div>

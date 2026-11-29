@@ -145,6 +145,73 @@ html.motion-ok .reveal:not(.is-in) {
   overflow: hidden;
 }
 
+.hero-mandala-line {
+  display: none;
+}
+
+html.mandala-intro .hero-mandala-line {
+  display: flex;
+  animation: mandala-line-hide 0.35s ease 2.5s forwards;
+}
+
+html.mandala-intro .hero-mandala .drift {
+  opacity: 0;
+  animation:
+    mandala-settle 0.45s ease 2.4s forwards,
+    drift 160s linear 2.7s infinite;
+}
+
+html.mandala-intro .mandala-draw > g:first-child path,
+html.mandala-intro .mandala-draw > g:first-child circle {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: stroke-draw 0.8s ease forwards;
+}
+
+html.mandala-intro .mandala-draw > g:first-child > circle:nth-child(1) {
+  animation-delay: 0s;
+}
+html.mandala-intro .mandala-draw > g:first-child > circle:nth-child(2) {
+  animation-delay: 0.16s;
+}
+html.mandala-intro .mandala-draw > g:first-child > circle:nth-child(3) {
+  animation-delay: 0.32s;
+}
+html.mandala-intro .mandala-draw > g:first-child > circle:nth-child(4) {
+  animation-delay: 0.48s;
+}
+html.mandala-intro .mandala-draw > g:first-child > circle:nth-child(5) {
+  animation-delay: 0.64s;
+}
+html.mandala-intro .mandala-draw > g:first-child > path {
+  animation-delay: 0.9s;
+}
+html.mandala-intro .mandala-draw > g:first-child > path:nth-child(n + 22) {
+  animation-delay: 1.4s;
+}
+html.mandala-intro .mandala-draw > g:first-child > path:nth-child(n + 34) {
+  animation-delay: 1.85s;
+}
+
+@keyframes stroke-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mandala-settle {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mandala-line-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 .gallery-zoom .zoom-target {
   transition: transform 0.8s ease;
 }
