@@ -1,3 +1,4 @@
+import { Ambient } from "@/components/ambient";
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="theme-boot" strategy="beforeInteractive">
           {themeBoot}
         </Script>
-        {children}
+        {children}<Ambient />
       </body>
     </html>
   );
