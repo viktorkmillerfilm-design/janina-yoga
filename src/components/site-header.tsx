@@ -66,9 +66,9 @@ export function SiteHeader({ serifClass }: { serifClass: string }) {
           {SITE_NAV.map((item) => {
             const id = item.href.split("#")[1];
             return (
-              <a key={item.href} href={item.href} className={linkClass(id)} aria-current={active === id ? "true" : undefined}>
+              <Link key={item.href} href={item.href} className={linkClass(id)} aria-current={active === id ? "true" : undefined}>
                 {item.label}
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -91,7 +91,7 @@ export function SiteHeader({ serifClass }: { serifClass: string }) {
             {SITE_NAV.map((item) => {
               const id = item.href.split("#")[1];
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   className={linkClass(id, true)}
@@ -99,7 +99,7 @@ export function SiteHeader({ serifClass }: { serifClass: string }) {
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </nav>

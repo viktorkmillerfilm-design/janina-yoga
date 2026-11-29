@@ -17,9 +17,8 @@ Die Seite läuft auf [http://127.0.0.1:4317](http://127.0.0.1:4317).
 
 ```bash
 npm run build
-npm start
 ```
 
-`npm run build` erzeugt die optimierte Version, `npm start` startet sie. Auf [Vercel](https://vercel.com) reicht es, das Repository zu verbinden. Node 20 oder neuer.
+`npm run build` erzeugt einen statischen Export im Ordner `out`. Die Seite ist öffentlich auf [GitHub Pages](https://viktorkmillerfilm-design.github.io/janina-yoga/). Node 20 oder neuer. Lokal ohne Unterpfad: `npm run dev`.
 
 Vor der Veröffentlichung die Platzhalter ersetzen: Kontaktdaten, Termine, Über-mich-Text, Porträt, Impressum und Datenschutz.

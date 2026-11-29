@@ -1,15 +1,21 @@
 import type { NextConfig } from "next";
 
+const isProd = process.env.NODE_ENV === "production";
+const repoBase = "/janina-yoga";
+
 const nextConfig: NextConfig = {
-  async redirects() {
-    return ["v1", "v2", "v3", "v4", "v5"].map((slug) => ({
-      source: `/${slug}`,
-      destination: `/entwuerfe/${slug}`,
-      permanent: false,
-    }));
+  output: "export",
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(isProd
+    ? {
+        basePath: repoBase,
+        assetPrefix: repoBase,
+      }
+    : {}),
+  // cacheComponents / partialPrefetching enable PPR, which cannot be used with output: 'export'
   turbopack: {
     rules: {
       "*.css": {
