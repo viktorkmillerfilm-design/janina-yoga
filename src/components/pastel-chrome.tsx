@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Lora, Nunito } from "next/font/google";
-import { SoftCursor } from "@/components/motion";
 import { SiteHeader } from "@/components/site-header";
 import { NAME } from "@/lib/content";
 
@@ -26,7 +25,6 @@ export function PastelPage({ children }: { children: ReactNode }) {
           "radial-gradient(ellipse at 8% 8%, color-mix(in srgb, var(--blush) 80%, transparent), transparent 34%), radial-gradient(ellipse at 96% 22%, color-mix(in srgb, var(--mist) 75%, transparent), transparent 30%), radial-gradient(ellipse at 80% 62%, color-mix(in srgb, var(--leaf) 70%, transparent), transparent 26%), radial-gradient(ellipse at 12% 84%, color-mix(in srgb, var(--butter) 75%, transparent), transparent 28%)",
       }}
     >
-      <SoftCursor />
       <a
         href="#inhalt"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2"

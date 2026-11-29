@@ -138,38 +138,3 @@ export function ParallaxShapes() {
     </div>
   );
 }
-
-export function SoftCursor() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!fine || !motionOk()) return;
-    const node = ref.current;
-    document.documentElement.classList.add("soft-cursor");
-    let x = window.innerWidth / 2;
-    let y = window.innerHeight / 2;
-    let cx = x;
-    let cy = y;
-    let frame = 0;
-    const onMove = (event: PointerEvent) => {
-      x = event.clientX;
-      y = event.clientY;
-    };
-    const loop = () => {
-      cx += (x - cx) * 0.18;
-      cy += (y - cy) * 0.18;
-      if (node) node.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      frame = requestAnimationFrame(loop);
-    };
-    window.addEventListener("pointermove", onMove);
-    frame = requestAnimationFrame(loop);
-    return () => {
-      document.documentElement.classList.remove("soft-cursor");
-      cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", onMove);
-    };
-  }, []);
-
-  return <div ref={ref} className="soft-cursor-dot" aria-hidden="true" />;
-}

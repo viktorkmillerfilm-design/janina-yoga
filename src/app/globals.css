@@ -155,32 +155,6 @@ html.motion-ok .reveal:not(.is-in) {
   }
 }
 
-.soft-cursor-dot {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  html.soft-cursor,
-  html.soft-cursor * {
-    cursor: none;
-  }
-
-  html.soft-cursor .soft-cursor-dot {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 80;
-    display: block;
-    width: 14px;
-    height: 14px;
-    margin: -7px 0 0 -7px;
-    border: 1px solid var(--clay-deep);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--blush) 75%, transparent);
-    pointer-events: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -204,15 +178,6 @@ html.motion-ok .reveal:not(.is-in) {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  html.soft-cursor,
-  html.soft-cursor * {
-    cursor: auto;
-  }
-
-  .soft-cursor-dot {
-    display: none;
   }
 
   *,
